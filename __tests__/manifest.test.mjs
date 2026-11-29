@@ -40,6 +40,24 @@ describe("manifest.json", () => {
   });
 });
 
+// Members post these events themselves, and awards are otherwise for officers.
+describe("points a member can award themselves", () => {
+  const MEMBER_EVENTS = ["habit.milestone", "reading.book_finished", "task.completed"];
+
+  it("caps every automated award, whatever amount a rule works out", () => {
+    expect(manifest.automation_actions.award.params.points).toMatchObject({ min: 1, max: 1000 });
+  });
+
+  it("never takes the amount from a member-posted event", () => {
+    const rules = manifest.suggested_automations.filter((s) => MEMBER_EVENTS.includes(s.trigger_event));
+    expect(rules.map((s) => s.trigger_event).sort()).toEqual(MEMBER_EVENTS);
+    for (const rule of rules) {
+      expect(rule.param_map.points.kind, rule.trigger_event).toBe("const");
+      expect(rule.description, rule.trigger_event).toMatch(/only if you trust them/);
+    }
+  });
+});
+
 // ── ai_access SQL file validation ─────────────────────────────────────────────
 
 if (manifest.ai_access) {

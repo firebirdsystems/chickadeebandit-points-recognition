@@ -30,7 +30,7 @@
       "description": "Give someone points in the open period when another app's event fires — a chore completed, a streak or habit milestone reached.",
       "params": {
         "member_id": { "type": "member", "label": "Who earns the points", "required": true },
-        "points": { "type": "integer", "label": "Points", "required": true, "min": 1 },
+        "points": { "type": "integer", "label": "Points", "required": true, "min": 1, "max": 1000 },
         "note": { "type": "text", "label": "Note", "default": "Awarded by an automation" }
       },
       "dedupe": { "table": "pr_awards", "column": "source_event_id" },
@@ -85,18 +85,18 @@
     },
     {
       "title": "Award points for a habit milestone",
-      "description": "A habit milestone awards one point per completion counted, recognising the quiet consistency nobody else sees.",
+      "description": "A habit milestone pays five points, recognising the quiet consistency nobody else sees. Change the amount to suit. Members record these themselves, so use this rule only if you trust them to be accurate.",
       "trigger_event": "habit.milestone",
       "target_app_id": "points-recognition",
       "action_id": "award",
       "param_map": {
         "member_id": { "kind": "subject_id" },
-        "points": { "kind": "scaled_field", "value": "count", "factor": 1 }
+        "points": { "kind": "const", "value": 5 }
       }
     },
     {
       "title": "Award points for finishing a book",
-      "description": "Finishing a book in the reading log pays points into the open recognition period — five per book by default, adjust to taste. The event names no title, so neither does the award.",
+      "description": "Finishing a book in the reading log pays points into the open recognition period — five per book by default, adjust to taste. The event names no title, so neither does the award. Members record these themselves, so use this rule only if you trust them to be accurate.",
       "trigger_event": "reading.book_finished",
       "target_app_id": "points-recognition",
       "action_id": "award",
@@ -107,7 +107,7 @@
     },
     {
       "title": "Award a point when a task is completed",
-      "description": "Every completed task pays one point to its assignee — a light nudge that makes finishing visible.",
+      "description": "Every completed task pays one point to its assignee — a light nudge that makes finishing visible. Members record these themselves, so use this rule only if you trust them to be accurate.",
       "trigger_event": "task.completed",
       "target_app_id": "points-recognition",
       "action_id": "award",
